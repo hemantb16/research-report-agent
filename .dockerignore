@@ -1,0 +1,6 @@
+.venv
+.cache
+data
+.git
+.env
+eval/results
