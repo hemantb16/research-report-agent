@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent  # local-only development password
+      POSTGRES_DB: agent
+    ports: ["5440:5432"]
+    # Bind mount keeps the database files in the project folder (on D:), not in Docker's own disk.
+    volumes: ["./data/pg-docker:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent"]
+      interval: 5s
+      retries: 10
