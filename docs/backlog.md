@@ -115,7 +115,7 @@ As Hemant, I research 5 of the 10 questions myself with a stopwatch, without the
 ### S2-5 Evaluation script (eval, L)
 As the project owner, I want an evaluation run over the 10 questions, so that every number in the README comes from a measurement.
 - [ ] Fact coverage against the answer key, per question and on average
-- [ ] Share of claims with a valid source (URL resolves to the cited title)
+- [ ] Share of claims with a valid source (cites a retrieved source and is not flagged by the reviewer)
 - [ ] Self-corrections per run, from the retry log
 - [ ] Average time per report
 - [ ] Agent time vs manual time on the 5 timed questions
