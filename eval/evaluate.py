@@ -70,6 +70,7 @@ def main() -> None:
             seconds[q["id"]] = time.perf_counter() - start
             (raw_dir / f"q{q['id']}.md").write_text(state["markdown"], encoding="utf-8")
             (raw_dir / f"q{q['id']}.log").write_text("\n".join(state["log"]), encoding="utf-8")
+            (raw_dir / f"q{q['id']}.sources.json").write_text(json.dumps(state["findings"], indent=2), encoding="utf-8")
             facts = check_facts(llm, state["markdown"], q["key_facts"])
             checks += [{"id": q["id"], **f} for f in facts]
             ok, total = claim_stats(state)

@@ -1,0 +1,42 @@
+{
+  "total_seconds": 862.4,
+  "completed": 5,
+  "failed": 0,
+  "jobs": [
+    {
+      "job_id": "709a36d4c32c4e5f9509c374d91efcec",
+      "question": "What is the Transformer architecture in deep learning and who introduced it?",
+      "status": "done",
+      "error": null,
+      "seconds": 862.1
+    },
+    {
+      "job_id": "d1359778fa844119ae300d3240ce7465",
+      "question": "What is ReAct prompting for large language models?",
+      "status": "done",
+      "error": null,
+      "seconds": 411.1
+    },
+    {
+      "job_id": "cd54dd189d194180b42c2d7760528281",
+      "question": "What is the GDPR and when did it start to apply?",
+      "status": "done",
+      "error": null,
+      "seconds": 700.1
+    },
+    {
+      "job_id": "ebc832dcfbd64511a4646556d161976c",
+      "question": "How does PostgreSQL handle concurrent transactions, and where did it originate?",
+      "status": "done",
+      "error": null,
+      "seconds": 608.2
+    },
+    {
+      "job_id": "c5cfb8b72f2d40bba5f3b2f00796f8e5",
+      "question": "What is BERT in natural language processing?",
+      "status": "done",
+      "error": null,
+      "seconds": 411.1
+    }
+  ]
+}

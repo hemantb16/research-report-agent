@@ -1,0 +1,41 @@
+id,fact,present,evidence
+1,"It was introduced in the 2017 paper ""Attention Is All You Need""",True,The transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by researchers at Google. [S1]
+1,It was developed by researchers at Google,True,The transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by researchers at Google. [S1]
+1,It relies on the attention (self-attention) mechanism instead of recurrence,True,"The Transformer architecture uses an attention mechanism to determine the importance of each component in a sequence, allowing each token to access any part of a sentence directly."
+1,The original model has an encoder and a decoder,False,The Transformer architecture in deep learning is a family of neural network architectures based on the multi-head attention mechanism.
+2,ReAct interleaves reasoning traces with actions,True,ReAct prompting is a method that uses large language models (LLMs) to generate both reasoning traces and task-specific actions in an interleaved manner.
+2,It was proposed by Yao et al. in 2022,False,
+2,"Actions let the model use external tools or environments, such as a Wikipedia API",True,ReAct prompting allows the model to interface with external sources such as knowledge bases or environments to gather additional information.
+2,It reduces hallucination or error propagation compared with chain-of-thought reasoning alone,True,"ReAct prompting is applied to tasks such as question answering (HotpotQA) and fact verification (Fever), where it interacts with a Wikipedia API to overcome hallucination and error propagation."
+3,It is a European Union regulation on data protection and privacy,True,The GDPR is a European Union regulation on information privacy in the EU and EEA.
+3,It was adopted in 2016,False,The GDPR became effective on 25 May 2018.
+3,It has applied since 25 May 2018,True,The GDPR became effective on 25 May 2018. [S1]
+3,Fines can reach 20 million euros or 4% of annual worldwide turnover,False,
+4,PostgreSQL uses multiversion concurrency control (MVCC),False,
+4,It supports ACID transactions,False,
+4,"It originated from the POSTGRES project at the University of California, Berkeley",False,The origin of PostgreSQL's transaction handling capabilities is not mentioned in the provided report.
+4,It is free and open-source software,False,
+5,BERT was introduced by Google researchers in 2018,True,BERT is a pre-trained language model introduced in October 2018 by Google researchers.
+5,It is a bidirectional Transformer encoder,True,BERT is designed to understand the context of words in a sentence by considering the meaning of words in both directions.
+5,It is pre-trained with masked language modelling,True,BERT is a pre-trained language model... through self-supervised learning.
+5,It is fine-tuned for downstream tasks,False,No reliable source was found for this sub-question.
+6,"CAP stands for consistency, availability and partition tolerance",True,"The three properties defined by the CAP theorem are consistency, availability, and partition tolerance. [S1]"
+6,A distributed data store cannot guarantee all three at once; under a network partition it must choose consistency or availability,True,"The CAP theorem states that any distributed data store can provide at most two of the following three guarantees: consistency, availability, and partition tolerance. [S1]"
+6,It was formulated by Eric Brewer,True,"The CAP theorem, also known as Brewer's theorem, states that any distributed data store can provide at most two of the following three guarantees: consistency, availability, and partition tolerance. [S1]"
+6,It was proved by Seth Gilbert and Nancy Lynch in 2002,False,
+7,Process mining analyses event logs recorded by information systems,True,"Process mining is generally built on logs that contain case id, activity, a timestamp, and sometimes other information such as resources and costs."
+7,Process discovery builds a process model from an event log,True,"There are three main classes of process mining techniques: process discovery, conformance checking, and process enhancement."
+7,Conformance checking compares an event log with a process model,True,"There are three main classes of process mining techniques: process discovery, conformance checking, and process enhancement."
+7,Wil van der Aalst is a leading researcher in the field,False,
+8,The prompt shows intermediate reasoning steps before the answer,True,Chain-of-thought prompting is a technique in natural language processing that involves generating a text representing the reasoning process before producing an answer.
+8,It was introduced by Wei et al. in 2022,False,
+8,"It improves performance on arithmetic, commonsense or symbolic reasoning tasks",False,"The report does not explicitly state that chain-of-thought prompting improves performance on arithmetic, commonsense, or symbolic reasoning tasks."
+8,The benefit appears mainly in sufficiently large models,False,
+9,LoRA freezes the pre-trained model weights,False,"LoRA assumes that the optimization process is essentially low dimensional, but it shows a significant performance gap compared to full fine-tuning when learning new tasks."
+9,It adds trainable low-rank decomposition matrices to the model's layers,True,"LoRA involves adding lightweight modules, called adapters, to a pre-trained model's architecture, which contain fewer parameters than the original model and are fine-tuned by adjusting only their weights."
+9,It greatly reduces the number of trainable parameters,True,"LoRA involves adding lightweight modules, called adapters, to a pre-trained model's architecture, which contain fewer parameters than the original model and are fine-tuned by adjusting only their weights."
+9,It was proposed by Hu et al. in 2021,False,
+10,Galvorn had the highest GDP in 2024,True,"According to the synthetic country statistics database, the country with the highest GDP in 2024 was Galvorn. [S1]"
+10,Galvorn's GDP in 2024 was about 2077.9 billion EUR,True,"According to the synthetic country statistics database, the country with the highest GDP in 2024 was Galvorn. [S1]"
+10,Galvorn's renewable energy share in 2024 was 0.722 (72.2%),False,"The renewable energy share of the country with the highest GDP in 2024 was 0.697, as per the synthetic data provided."
+10,"The figures are synthetic, not real-world data",True,"According to the synthetic country statistics database, the country with the highest GDP in 2024 was Galvorn. [S1]"

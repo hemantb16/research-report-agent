@@ -43,24 +43,62 @@ model cannot invent a citation. Sub-questions without sources are reported as
 
 ## Example report
 
-_Not generated yet: needs the planner prompt._
+An unedited report from the evaluation run: [docs/example-report.md](docs/example-report.md)
+(question 6, the CAP theorem). It shows the typical shape: correct, cited claims, some repetition
+between sections, and one sub-question answered with "No reliable source was found".
 
 ## Evaluation
 
-_Not run yet._ The evaluation uses 10 questions with an answer key written by hand
-(`eval/questions.json`); metrics and method are in [eval/README.md](eval/README.md).
+One run on 2026-12-14: `qwen3:8b` through Ollama on a laptop RTX 3050 (6 GB), 10 questions with
+4 key facts each (`eval/questions.json`). The questions and the answer key were written alongside
+the agent, not independently of it, so the scores may be optimistic. Method: [eval/README.md](eval/README.md).
+Raw numbers: `eval/results/eval-20261214-161301.json`, judge verdicts: `eval/results/fact_checks-20261214-161301.csv`.
 
 | Metric | Result |
 |---|---|
-| Fact coverage | not run yet |
-| Claims with a valid source | not run yet |
-| Self-corrections per run | not run yet |
-| Time per report | not run yet |
-| 5 research jobs at once | not run yet |
+| Questions completed | 10 of 10, no crashes |
+| Fact coverage, as judged by the model | 23 of 40 key facts (58%) |
+| Fact coverage after a manual check of the judge's 23 "yes" verdicts | 21 of 40 (52%); 18 of 40 (45%) counting 3 generous verdicts as misses |
+| Claims citing a retrieved source, not flagged by the reviewer | 80 of 81 (99%) |
+| Self-corrections (retries with a new query or tool) | 21 in total, 2.1 per question (range 0–6) |
+| Time per report | 183 s on average (range 105–302 s) |
+
+What the numbers hide:
+
+- **Sourced does not mean correct.** On question 10 the report gives Galvorn's renewable share as 0.697;
+  the database says 0.722. The claim cites the right source, so it counts as sourced, and the reviewer
+  did not catch the wrong number.
+- **The reflection step can be too strict.** On question 4 (PostgreSQL) Wikipedia returned the PostgreSQL
+  article, but the researcher judged the results too general and retried 6 times across its 3 sub-questions, so the report says
+  "No reliable source was found" for every sub-question: honest, but a 0% answer.
+- **The judge is lenient.** It marked 2 facts present that the report never states (a GDP figure, low-rank
+  matrices in LoRA). That is why the manually checked figure is given next to the judged one.
+- All 4 author-and-year facts (Yao 2022, Gilbert & Lynch 2002, Wei 2022, Hu 2021) were missed. For
+  chain-of-thought and LoRA the arXiv search returned newer follow-up papers instead of the original;
+  for ReAct it found the original paper, but the report left out authors and year, and it also cited an
+  unrelated robotics paper that happens to be called "REACT".
+
+### 5 research jobs at once
+
+`eval/concurrency.py` sent questions 1–5 to the API at the same time (2 job workers).
+Result: `eval/results/concurrency-20261214-170038.json`.
+
+| | Result |
+|---|---|
+| Completed | 5 of 5, no errors |
+| Total time | 862 s |
+| Waiting in the queue | 0 s for the first 2 jobs, 403–604 s for the other 3 |
+| Run time per job | 199–405 s |
+
+The same 5 questions took 820 s one after another in the evaluation run. Running 2 jobs side by side
+gave no speed-up: both share one GPU, so each job ran about 1.7–3 times slower. On this hardware one
+worker would do as well; more workers only help with more GPU capacity.
 
 ## Agent vs manual research time
 
-_Not run yet._ Compares the agent's time with stopwatch times for 5 questions researched by hand.
+Not measured. The comparison needs stopwatch times for 5 questions researched by hand
+(`eval/manual_times.csv`, template in `eval/manual_times.example.csv`); `python -m eval.evaluate`
+then adds the comparison. The agent's side is known: 183 s per report on average.
 
 ## How to run
 
