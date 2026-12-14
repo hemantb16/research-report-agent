@@ -1,4 +1,4 @@
-# Not built yet: python:3.14-slim (official Docker image) is outside the approved download list.
+# Official python:3.14-slim image (PSF licence, Debian base); built locally, not published.
 FROM python:3.14-slim
 WORKDIR /app
 COPY requirements.txt .

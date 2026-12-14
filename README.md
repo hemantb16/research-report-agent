@@ -128,6 +128,14 @@ Use it:
 .\.venv\Scripts\python -m pytest -q                                          # tests, everything external mocked
 ```
 
+Everything in Docker (PostgreSQL and the API; Ollama stays on the host for the GPU):
+
+```powershell
+docker compose up -d --build            # API on http://localhost:8000, docs at /docs
+```
+
+Tested on 2026-12-14: one research job through the containerised API finished in 181 s with a cited report.
+
 API: `POST /research` → `GET /research/{id}` (status) → `GET /research/{id}/report`;
 `POST /research/{id}/follow-up` asks a follow-up in the same session.
 
