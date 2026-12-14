@@ -101,3 +101,17 @@ def test_placeholder_planner_prompt_refuses_to_run(monkeypatch, tmp_path):
     monkeypatch.setattr(g.config, "ROOT", tmp_path)
     with pytest.raises(RuntimeError, match="placeholder"):
         g.planner_prompt()
+
+
+def test_same_url_keeps_one_source_id(monkeypatch):
+    plan = {"sub_questions": [{**PLAN["sub_questions"][1], "question": q} for q in ("What is A?", "What is B?", "What is C?")]}
+    llm = FakeLLM(Plan=[plan], Reflection=[GOOD], Report=[REPORT], Review=[NO_ISSUES])
+    out = run(llm, monkeypatch)
+    assert {s["id"] for f in out["findings"] for s in f["sources"]} == {1}
+
+
+def test_sources_list_only_cited(monkeypatch):
+    report = {**REPORT, "summary": [], "sections": REPORT["sections"][:1]}
+    llm = FakeLLM(Plan=[PLAN], Reflection=[GOOD], Report=[report], Review=[NO_ISSUES])
+    md = run(llm, monkeypatch)["markdown"]
+    assert "[S1]" in md.split("## Sources")[1] and "[S2]" not in md.split("## Sources")[1]

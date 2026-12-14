@@ -87,14 +87,17 @@ def build_graph(llm, checkpointer=None, template: str | None = None):
             new_tool, new_query = thought.next_tool or tool, thought.next_query or query
             events.append(f"self-correction {attempt}: {tool}({query!r}) -> {new_tool}({new_query!r}): {thought.thought}")
             tool, query = new_tool, new_query
-        sources, next_id = [], sum(len(f["sources"]) for f in state["findings"]) + 1
+        known = {s["url"]: s["id"] for f in state["findings"] for s in f["sources"]}  # same URL keeps its id
+        sources, next_id = [], max(known.values(), default=0) + 1
         for s in kept:
             if not s["url"].startswith("local://"):  # tables stay verbatim; long text is summarized
                 s = tools.summarize(s, sub["question"], llm)
                 if s["text"] == "NOTHING RELEVANT":
                     continue
-            sources.append({**s, "id": next_id})
-            next_id += 1
+            if s["url"] not in known:
+                known[s["url"]] = next_id
+                next_id += 1
+            sources.append({**s, "id": known[s["url"]]})
         for e in events:
             log.info(e)
         finding = {"question": sub["question"], "tool": tool, "sources": sources}
@@ -109,7 +112,8 @@ def build_graph(llm, checkpointer=None, template: str | None = None):
         report = ask(llm, Report, (
             f"Write a research report answering: {state['question']}\n"
             f"Earlier conversation:\n{state.get('history') or 'none'}\n\n"
-            f"Use ONLY the sources below. Every claim must cite the ids of the sources that state it. "
+            f"Use ONLY the sources below. Every claim is one sentence and cites the ids of the sources "
+            f"that state it. The summary has 2 to 4 claims that answer the question directly. "
             f"Write one section per sub-question, in the same order. If a sub-question has no sources, "
             f"give it no claims. List what remains unanswered as open questions.\n\n"
             f"{format_sources(state['findings'])}{fix}"))
@@ -171,7 +175,9 @@ def render(state: State) -> str:
         else:
             out += [f"- {claim(c)}" for c in sec["claims"]]
     out += ["", "## Sources", ""]
-    out += [f"- [S{s['id']}] [{s['title']}]({s['url']})" for s in sources.values()] or ["None."]
+    report_claims = report["summary"] + [c for sec in report["sections"] for c in sec["claims"]]
+    cited = sorted({i for c in report_claims for i in c["sources"] if i in sources})
+    out += [f"- [S{i}] [{sources[i]['title']}]({sources[i]['url']})" for i in cited] or ["None."]
     out += ["", "## Open questions", ""]
     out += [f"- {q}" for q in report["open_questions"]] or ["None."]
     return "\n".join(out) + "\n"

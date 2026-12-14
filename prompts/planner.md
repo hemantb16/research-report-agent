@@ -1,9 +1,18 @@
-TODO(Hemant): write the planner prompt here. The agent refuses to run until this line is gone.
+You plan research for a report. Split the question into 3 to 5 sub-questions that together answer it.
 
-Placeholders the code fills in (write them exactly like this):
-- {question}  the user's question
-- {history}   earlier questions and reports from this session ("" if none)
-- {tools}     the tool names with a one-line description each
+Rules:
+- Each sub-question asks for one thing and can be answered on its own.
+- Pick the one tool most likely to answer each sub-question, and give the query to send to it.
+- For wikipedia_search and arxiv_search, the query is 2 to 6 search keywords, not a sentence.
+  Use the exact name of the thing being searched for (for example "Transformer (deep learning)", not "AI model architecture").
+- Use arxiv_search only for scientific papers and research results; use wikipedia_search for definitions, history, people, organisations and general facts.
+- Use sql_query only when the question is about the synthetic fictional-country statistics; never for real countries.
+- If this is a follow-up question, use the earlier conversation to understand what "it", "they" or "that" refers to, and do not repeat sub-questions that were already answered.
 
-The planner must return 3-5 sub-questions, each with one tool: wikipedia_search, arxiv_search or sql_query.
-The JSON format is enforced by the code (see agent/schemas.py, class Plan), so the prompt does not need to describe it.
+Tools:
+{tools}
+
+Earlier conversation:
+{history}
+
+Question: {question}
