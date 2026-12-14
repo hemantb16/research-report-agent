@@ -5,7 +5,7 @@ Files Hemant writes (copy the `.example` files):
 - `questions.json`: 10 questions, each with the key facts a good answer must contain.
 - `manual_times.csv`: stopwatch minutes for 5 of them, researched without the agent and before seeing its answers.
 
-Scripts (need Ollama, PostgreSQL, `CONTACT_EMAIL` in `.env` and the planner prompt):
+Scripts (need Ollama, PostgreSQL, the planner prompt):
 
 ```powershell
 .\.venv\Scripts\python -m eval.evaluate          # all metrics; writes eval/results/

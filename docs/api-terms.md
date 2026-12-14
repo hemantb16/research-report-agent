@@ -10,7 +10,7 @@ Sources: [User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:User-A
 
 | Rule | How we comply (`agent/tools.py`) |
 |---|---|
-| Every request needs an informative User-Agent with contact details; generic ones may be blocked | `ResearchReportAgentBot/0.1 (<CONTACT_EMAIL>) httpx/<version>`; the contact comes from `.env` |
+| Every request needs an informative User-Agent with contact details; generic ones may be blocked | `ResearchReportAgentBot/0.1 (<CONTACT>) httpx/<version>`; the contact is the project repository URL (`CONTACT` in `.env`) |
 | Make requests in series, not in parallel | A process-wide lock: one request at a time, even when the API runs several jobs |
 | No hard read limit, but back off when rate-limited | On HTTP 429 the tool waits (`Retry-After` or exponential) and retries up to 3 times |
 | Batch where possible | Search, intro extracts and URLs come from one `generator=search` request |

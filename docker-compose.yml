@@ -20,7 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql://agent:agent@postgres:5432/agent
       OLLAMA_BASE_URL: http://host.docker.internal:11434  # Ollama runs on the host, with the GPU
-      CONTACT_EMAIL: ${CONTACT_EMAIL}
+      CONTACT: ${CONTACT:-https://github.com/hemantb16/research-report-agent}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["8000:8000"]

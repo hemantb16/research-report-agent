@@ -10,7 +10,7 @@ if _env.exists():
         if sep and not key.startswith("#"):
             os.environ.setdefault(key.strip(), value.split(" #")[0].strip())
 
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
+CONTACT = os.environ.get("CONTACT", "https://github.com/hemantb16/research-report-agent")
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://agent:agent@localhost:5440/agent")

@@ -14,7 +14,7 @@ import httpx
 
 from agent import config
 
-USER_AGENT = f"ResearchReportAgentBot/0.1 ({config.CONTACT_EMAIL or 'contact not set'}) httpx/{httpx.__version__}"
+USER_AGENT = f"ResearchReportAgentBot/0.1 ({config.CONTACT}) httpx/{httpx.__version__}"
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 ARXIV_API = "https://export.arxiv.org/api/query"
 ARXIV_INTERVAL = 3.0  # seconds, from the arXiv API terms of use

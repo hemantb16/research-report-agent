@@ -43,7 +43,7 @@ model cannot invent a citation. Sub-questions without sources are reported as
 
 ## Example report
 
-_Not generated yet: needs the planner prompt and a contact e-mail for the Wikipedia User-Agent._
+_Not generated yet: needs the planner prompt._
 
 ## Evaluation
 
@@ -69,7 +69,7 @@ Requirements: Python 3.14, [Ollama](https://ollama.com), PostgreSQL 18 (local in
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
-copy .env.example .env                  # put your contact e-mail in CONTACT_EMAIL
+copy .env.example .env
 ollama pull qwen3:8b
 .\.venv\Scripts\python scripts\make_stats_db.py
 ```
